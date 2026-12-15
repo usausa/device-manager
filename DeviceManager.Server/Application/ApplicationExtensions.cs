@@ -402,6 +402,21 @@ public static class ApplicationExtensions
                         {
                             config.Host = prometheusEndpoint.Host;
                             config.Port = prometheusEndpoint.Port;
+
+                            if (prometheusEndpoint.Host is "0.0.0.0")
+                            {
+                                config.ConfigureHttpListener = static (_, listener) =>
+                                {
+                                    var prefixes = listener.Prefixes.ToArray();
+                                    listener.Prefixes.Clear();
+
+                                    foreach (var prefix in prefixes)
+                                    {
+                                        var uri = new Uri(prefix);
+                                        listener.Prefixes.Add($"http://+:{uri.Port}{uri.PathAndQuery}");
+                                    }
+                                };
+                            }
                         });
                     }
                 });
@@ -467,8 +482,9 @@ public static class ApplicationExtensions
             return new DelegateDbProvider(() => new SqliteConnection(connectionString));
         });
         builder.Services.AddSingleton<IDialect>(new DelegateDialect(
-            static ex => ex is SqliteException { SqliteErrorCode: 19 } or SqliteException { SqliteExtendedErrorCode: 1555 or 2067 },
-            static x => Regex.Replace(x, "[%_]", "[$0]")));
+            static ex => ex is SqliteException { SqliteExtendedErrorCode: 1555 or 2067 },
+            static ex => ex is SqliteException { SqliteExtendedErrorCode: 787 },
+            static x => Regex.Replace(x, @"[%_\\]", @"\$0")));
         builder.Services.AddDataAccessors(typeof(DeviceAccessor).Assembly);
 
         // Cache
