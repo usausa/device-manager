@@ -32,10 +32,10 @@ public sealed class ErrorReportService
             timeProvider.GetLocalNow().DateTime);
 
     public ValueTask<int> CountAsync(string? deviceId) =>
-        errorReportAccessor.CountAsync(String.IsNullOrEmpty(deviceId) ? null : deviceId);
+        errorReportAccessor.CountAsync(deviceId);
 
     public ValueTask<List<ErrorReportEntity>> QueryPageAsync(string? deviceId, int offset, int size) =>
-        errorReportAccessor.QueryPageAsync(String.IsNullOrEmpty(deviceId) ? null : deviceId, offset, size);
+        errorReportAccessor.QueryPageAsync(deviceId, offset, size);
 
     public ValueTask<ErrorReportEntity?> QueryAsync(long reportId) =>
         errorReportAccessor.QueryAsync(reportId);

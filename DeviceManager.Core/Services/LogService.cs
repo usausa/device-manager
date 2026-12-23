@@ -23,7 +23,7 @@ public sealed class LogService
     }
 
     public ValueTask<List<DeviceLogEntity>> QueryLatestAsync(string? deviceId, DeviceLogLevel minLevel, int take) =>
-        deviceLogAccessor.QueryLatestAsync(String.IsNullOrEmpty(deviceId) ? null : deviceId, (int)minLevel, take);
+        deviceLogAccessor.QueryLatestAsync(deviceId, (int)minLevel, take);
 
     public ValueTask<int> DeleteByDeviceAsync(string deviceId) =>
         deviceLogAccessor.DeleteByDeviceAsync(deviceId);

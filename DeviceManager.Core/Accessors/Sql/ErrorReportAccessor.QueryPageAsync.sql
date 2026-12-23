@@ -1,4 +1,6 @@
 SELECT * FROM ErrorReport
-WHERE (/*@ deviceId */'' IS NULL) OR (DeviceId = /*@ deviceId */'')
+/*% if (IsNotEmpty(deviceId)) { */
+WHERE DeviceId = /*@ deviceId */''
+/*% } */
 ORDER BY ReportId DESC
 LIMIT /*@ size */20 OFFSET /*@ offset */0

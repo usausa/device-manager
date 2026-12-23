@@ -40,7 +40,7 @@ public sealed class DeviceService
     //--------------------------------------------------------------------------------
 
     public ValueTask<List<DeviceListView>> QueryListAsync(string? filter) =>
-        deviceAccessor.QueryListAsync(String.IsNullOrEmpty(filter) ? null : filter);
+        deviceAccessor.QueryListAsync(dialect.Match(filter));
 
     public ValueTask<DeviceEntity?> QueryAsync(string deviceId) =>
         deviceAccessor.QueryAsync(deviceId);

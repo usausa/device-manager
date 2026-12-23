@@ -9,7 +9,7 @@ public sealed partial class FunctionAccessor
     [Query]
     public partial ValueTask<List<FunctionEntity>> QueryAllAsync();
 
-    [QueryFirst]
+    [QueryFirstOrDefault]
     public partial ValueTask<FunctionEntity?> QueryAsync(string name);
 
     [Execute]

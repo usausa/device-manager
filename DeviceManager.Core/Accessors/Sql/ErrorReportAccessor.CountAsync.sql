@@ -1,1 +1,4 @@
-SELECT COUNT(*) FROM ErrorReport WHERE (/*@ deviceId */'' IS NULL) OR (DeviceId = /*@ deviceId */'')
+SELECT COUNT(*) FROM ErrorReport
+/*% if (IsNotEmpty(deviceId)) { */
+WHERE DeviceId = /*@ deviceId */''
+/*% } */

@@ -1,5 +1,7 @@
 SELECT * FROM DeviceLog
-WHERE ((/*@ deviceId */'' IS NULL) OR (DeviceId = /*@ deviceId */''))
-  AND (Level >= /*@ minLevel */0)
+WHERE (Level >= /*@ minLevel */0)
+/*% if (IsNotEmpty(deviceId)) { */
+  AND (DeviceId = /*@ deviceId */'')
+/*% } */
 ORDER BY LogId DESC
 LIMIT /*@ take */100

@@ -11,7 +11,7 @@ public sealed partial class ConfigAccessor
     [Query]
     public partial ValueTask<List<CommonConfigEntity>> QueryCommonAsync();
 
-    [QueryFirst]
+    [QueryFirstOrDefault]
     public partial ValueTask<CommonConfigEntity?> QueryCommonEntryAsync(string key);
 
     [Execute]
@@ -25,7 +25,7 @@ public sealed partial class ConfigAccessor
     [Query]
     public partial ValueTask<List<DeviceConfigEntity>> QueryDeviceAsync(string deviceId);
 
-    [QueryFirst]
+    [QueryFirstOrDefault]
     public partial ValueTask<DeviceConfigEntity?> QueryDeviceEntryAsync(string deviceId, string key);
 
     [Execute]

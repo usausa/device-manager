@@ -19,8 +19,9 @@ SELECT
     (SELECT COUNT(*) FROM DeviceLog l WHERE l.DeviceId = d.DeviceId) AS LogCount
 FROM Device d
 LEFT JOIN DeviceStatus s ON s.DeviceId = d.DeviceId
-WHERE (/*@ filter */'' IS NULL)
-   OR (d.DeviceId LIKE '%' || /*@ filter */'' || '%')
-   OR (d.Name LIKE '%' || /*@ filter */'' || '%')
-   OR (d.GroupName LIKE '%' || /*@ filter */'' || '%')
+/*% if (IsNotNull(filter)) { */
+WHERE (d.DeviceId LIKE /*@ filter */'' ESCAPE '\')
+   OR (d.Name LIKE /*@ filter */'' ESCAPE '\')
+   OR (d.GroupName LIKE /*@ filter */'' ESCAPE '\')
+/*% } */
 ORDER BY d.DeviceId

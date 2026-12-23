@@ -39,10 +39,10 @@ public sealed class MessageService
         messageAccessor.UpdateStatusAsync(messageId, (int)status);
 
     public ValueTask<int> CountAsync(string? deviceId) =>
-        messageAccessor.CountAsync(String.IsNullOrEmpty(deviceId) ? null : deviceId);
+        messageAccessor.CountAsync(deviceId);
 
     public ValueTask<List<MessageEntity>> QueryPageAsync(string? deviceId, int offset, int size) =>
-        messageAccessor.QueryPageAsync(String.IsNullOrEmpty(deviceId) ? null : deviceId, offset, size);
+        messageAccessor.QueryPageAsync(deviceId, offset, size);
 
     public ValueTask<int> DeleteByDeviceAsync(string deviceId) =>
         messageAccessor.DeleteByDeviceAsync(deviceId);

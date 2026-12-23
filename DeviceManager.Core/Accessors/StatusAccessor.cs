@@ -12,7 +12,7 @@ public sealed partial class StatusAccessor
     [Execute]
     public partial ValueTask<int> InsertHistoryAsync(string deviceId, int level, double battery, int wifiRssi, string? apName, int moving, int scanCount, double progress1, double progress2, double? latitude, double? longitude, DateTime createdAt);
 
-    [QueryFirst]
+    [QueryFirstOrDefault]
     public partial ValueTask<DeviceStatusEntity?> QueryAsync(string deviceId);
 
     [ExecuteScalar]

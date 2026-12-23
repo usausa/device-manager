@@ -9,7 +9,7 @@ public sealed partial class DeviceAccessor
     [Query]
     public partial ValueTask<List<DeviceListView>> QueryListAsync(string? filter);
 
-    [QueryFirst]
+    [QueryFirstOrDefault]
     public partial ValueTask<DeviceEntity?> QueryAsync(string deviceId);
 
     [ExecuteScalar]

@@ -15,7 +15,7 @@ public sealed partial class ErrorReportAccessor
     [Query]
     public partial ValueTask<List<ErrorReportEntity>> QueryPageAsync(string? deviceId, int offset, int size);
 
-    [QueryFirst]
+    [QueryFirstOrDefault]
     public partial ValueTask<ErrorReportEntity?> QueryAsync(long reportId);
 
     [Execute]

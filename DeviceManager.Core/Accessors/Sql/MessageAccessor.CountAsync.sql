@@ -1,1 +1,4 @@
-SELECT COUNT(*) FROM Message WHERE (/*@ deviceId */'' IS NULL) OR (DeviceId = /*@ deviceId */'')
+SELECT COUNT(*) FROM Message
+/*% if (IsNotEmpty(deviceId)) { */
+WHERE DeviceId = /*@ deviceId */''
+/*% } */
