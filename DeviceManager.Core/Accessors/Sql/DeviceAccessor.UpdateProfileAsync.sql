@@ -1,6 +1,9 @@
-UPDATE Device
-SET Name = /*@ name */'',
+UPDATE
+    Device
+SET
+    Name = /*@ name */'',
     GroupName = /*@ groupName */NULL,
     Note = /*@ note */NULL,
     IsEnabled = /*@ isEnabled */1
-WHERE DeviceId = /*@ deviceId */''
+WHERE
+    DeviceId = /*@ deviceId */''

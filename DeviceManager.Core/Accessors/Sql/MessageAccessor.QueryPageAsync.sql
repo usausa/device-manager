@@ -1,6 +1,14 @@
-SELECT * FROM Message
+SELECT
+    *
+FROM
+    Message
 /*% if (IsNotEmpty(deviceId)) { */
-WHERE DeviceId = /*@ deviceId */''
+WHERE
+    DeviceId = /*@ deviceId */''
 /*% } */
-ORDER BY MessageId DESC
-LIMIT /*@ size */20 OFFSET /*@ offset */0
+ORDER BY
+    MessageId DESC
+LIMIT
+    /*@ size */20
+OFFSET
+    /*@ offset */0

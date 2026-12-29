@@ -17,11 +17,15 @@ SELECT
     s.Longitude,
     s.UpdatedAt AS StatusUpdatedAt,
     (SELECT COUNT(*) FROM DeviceLog l WHERE l.DeviceId = d.DeviceId) AS LogCount
-FROM Device d
-LEFT JOIN DeviceStatus s ON s.DeviceId = d.DeviceId
+FROM
+    Device d
+LEFT JOIN DeviceStatus s ON
+    s.DeviceId = d.DeviceId
 /*% if (IsNotNull(filter)) { */
-WHERE (d.DeviceId LIKE /*@ filter */'' ESCAPE '\')
-   OR (d.Name LIKE /*@ filter */'' ESCAPE '\')
-   OR (d.GroupName LIKE /*@ filter */'' ESCAPE '\')
+WHERE
+    (d.DeviceId LIKE /*@ filter */'' ESCAPE '\')
+    OR (d.Name LIKE /*@ filter */'' ESCAPE '\')
+    OR (d.GroupName LIKE /*@ filter */'' ESCAPE '\')
 /*% } */
-ORDER BY d.DeviceId
+ORDER BY
+    d.DeviceId
