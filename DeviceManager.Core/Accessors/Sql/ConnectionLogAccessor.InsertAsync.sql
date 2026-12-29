@@ -1,1 +1,9 @@
-INSERT INTO ConnectionLog (DeviceId, EventType, CreatedAt) VALUES (/*@ deviceId */'', /*@ eventType */'', /*@ createdAt */'')
+INSERT INTO ConnectionLog (
+    DeviceId,
+    EventType,
+    CreatedAt
+) VALUES (
+    /*@ deviceId */'',
+    /*@ eventType */'',
+    /*@ createdAt */''
+)
